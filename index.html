@@ -1372,12 +1372,18 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
  :root:not([data-theme=dark]) .bar nav#tabs a[aria-current=page]{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2232%22%3E%3Crect width=%2252%22 height=%2232%22 rx=%2216%22 fill=%22rgba%2815,23,42,0.08%29%22/%3E%3C/svg%3E") center 6px/52px 32px no-repeat!important}
 }
 @media(max-width:640px){#v-portfolio .t.ptiles,.t.ptiles{background:none!important;border:0!important;padding:0!important}}
+@media(max-width:640px){.bar nav#tabs a[href="#produkte"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z%22/%3E%3Cpath d=%22M3 6h18%22/%3E%3Cpath d=%22M16 10a4 4 0 0 1-8 0%22/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z%22/%3E%3Cpath d=%22M3 6h18%22/%3E%3Cpath d=%22M16 10a4 4 0 0 1-8 0%22/%3E%3C/svg%3E")!important}}
+.nvs{display:none}
+@media(max-width:640px){.nvl{display:none}.nvs{display:inline}
+ .bar nav#tabs a[href="#portfolio"]{font-size:10px!important}
+ .bar nav#tabs a[href="#portfolio"]::after{content:none!important;display:none!important}
+ .bar nav#tabs a[href="#portfolio"][aria-current=page]{font-weight:600!important}}
 </style>
 </head>
 <body>
 <header class="bar">
 <h1>Vermögenscockpit</h1>
-<nav id="tabs"><a href="#start">Marktlage</a><a href="#news">News</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio">Vermögensanalyse</a></nav>
+<nav id="tabs"><a href="#start">Marktlage</a><a href="#news">News</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio"><span class="nvl">Vermögensanalyse</span><span class="nvs">Vermögen</span></a></nav>
 <button class="btn updbtn" id="updbtn" title="Neueste Daten laden (Kurse werden automatisch alle 6 Stunden aktualisiert)"><span aria-hidden="true">⟳</span><span class="ul">Aktualisieren</span></button><span class="syncst busy" id="syncst">☁ verbinde…</span><button class="thbtn" id="thbtn" type="button" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel umschalten">🌙</button><button class="kbtn" id="kbtn" aria-label="Schnellsuche öffnen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Fonds, Aktie, ISIN suchen</span><kbd>⌘K</kbd></button><span class="st" id="stand">Lade Daten …</span>
 <div id="updmsg" class="updmsg" role="status" hidden></div></header>
 <div class="ticker" aria-label="Kursleiste"><div class="tr" id="ticker"></div></div>
