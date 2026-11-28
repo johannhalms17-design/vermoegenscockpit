@@ -747,7 +747,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-star]");if
 const c=e.target.closest("[data-cmp]");if(c){const k=c.dataset.cmp;if(!CMP.includes(k))CMP=[...CMP,k].slice(-4);store.set("kbl-cmp",CMP);location.hash="vergleich"}});
 /* Schnellsuche */
 let CK=[],CI=0;
-const cmdItems=()=>[...IDX.F.map(f=>({k:"p:"+f.i,h:"#p-"+f.i,n:f.n,s:f.i+" · "+(f.w||""),c:(CM[f.c]||CM.sonst).c,q:(f.n+" "+f.i+" "+(f.w||"")+" "+(f.s||"")).toLowerCase()})),...ZP.map(z=>({k:"p:"+z.i,h:"#p-"+z.i,n:z.n,s:z.i+" · "+z.w,c:CM[z.cls].c,q:(z.n+" "+z.i+" "+z.w).toLowerCase()})),...IDX.A.map(a=>({k:"a:"+a.n,h:"#a-"+a.id,n:a.n,s:(a.isin||a.sym)+" · "+a.g,c:STKC,q:(a.n+" "+a.sym+" "+(a.isin||"")+" "+(a.wkn||"")+" "+a.sec+" "+(a.ind||"")).toLowerCase()})),...[["#start","Marktlage"],["#recherche","Recherche"],["#vergleich","Vergleich"],["#portfolio","Vermögensanalyse"]].map(([h,n])=>({h,n,s:"Bereich",c:"var(--mute)",q:n.toLowerCase()}))];
+const cmdItems=()=>[...IDX.F.map(f=>({k:"p:"+f.i,h:"#p-"+f.i,n:f.n,s:f.i+" · "+(f.w||""),c:(CM[f.c]||CM.sonst).c,q:(f.n+" "+f.i+" "+(f.w||"")+" "+(f.s||"")).toLowerCase()})),...ZP.map(z=>({k:"p:"+z.i,h:"#p-"+z.i,n:z.n,s:z.i+" · "+z.w,c:CM[z.cls].c,q:(z.n+" "+z.i+" "+z.w).toLowerCase()})),...IDX.A.map(a=>({k:"a:"+a.n,h:"#a-"+a.id,n:a.n,s:(a.isin||a.sym)+" · "+a.g,c:STKC,q:(a.n+" "+a.sym+" "+(a.isin||"")+" "+(a.wkn||"")+" "+a.sec+" "+(a.ind||"")).toLowerCase()})),...[["#start","Marktlage"],["#recherche","Recherche"],["#vergleich","Vergleich"],["#portfolio","Vermögensanalyse"],["#news","News"]].map(([h,n])=>({h,n,s:"Bereich",c:"var(--mute)",q:n.toLowerCase()}))];
 function cmdRender(){const q=$("cmdq").value.toLowerCase().trim();const all=cmdItems();CK=(q?all.filter(x=>q.split(/\s+/).every(w=>x.q.includes(w))):all.filter(x=>x.s==="Bereich").concat(RL.map(k=>all.find(x=>x.k===k)).filter(Boolean))).slice(0,40);CI=Math.min(CI,Math.max(0,CK.length-1));
 $("cmdl").innerHTML=CK.length?CK.map((x,i)=>`<li role="option" aria-selected="${i===CI}"><a href="${x.h}"><i style="background:${x.c}"></i><span>${esc(x.n)}</span><small>${esc(x.s)}</small></a></li>`).join(""):`<li class="tip" style="padding:14px">Keine Treffer.</li>`;
 const sel=$("cmdl").children[CI];if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"nearest"})}
@@ -836,7 +836,7 @@ catch(e){say(e&&e.code==="consent_required"?"Bitte erst erlauben, dass die Seite
 $("updbtn").onclick=()=>{location.reload()};
 
 /* Routing */
-const VIEWS=["start","produkte","prod","aktie","recherche","vergleich","portfolio"];
+const VIEWS=["start","news","produkte","prod","aktie","recherche","vergleich","portfolio"];
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v="start";
 if(h.startsWith("p-")){const p=pObj(h.slice(2));if(p){v="prod";prodPage(p)}}
 else if(h.startsWith("a-")){const a=ASL[h.slice(2)];if(a){v="aktie";aktiePage(a)}}
@@ -845,7 +845,7 @@ else if(VIEWS.includes(h))v=h;
 if(route.prev==="vergleich"&&v!=="vergleich"&&CMP.length){CMP=[];store.set("kbl-cmp",CMP)}if(route.prev&&route.prev!==v)window.scrollTo(0,0);route.prev=v;
 for(const n of VIEWS)$("v-"+n).classList.toggle("on",n===v);document.body.dataset.v=v;
 const nav=v==="prod"?(h.startsWith("p-")&&FBY[h.slice(2)]&&!FBY[h.slice(2)].m?"recherche":"produkte"):v==="aktie"?"recherche":v;for(const a of $("tabs").children)a.setAttribute("aria-current",a.getAttribute("href")==="#"+nav?"page":"false");
-if(v==="start")requestAnimationFrame(()=>{heatmap();movers();lists();hhStat()});if(v==="produkte")requestAnimationFrame(()=>{drawRing();listR();const s=$("pkst");if(s)s.textContent=PK_STAND?"Stand "+PK_STAND:""});if(v==="vergleich")vergleich();if(v==="recherche")recherche();if(v==="portfolio")pfRender();
+if(v==="start")requestAnimationFrame(()=>{heatmap();movers();lists();hhStat()});if(v==="produkte")requestAnimationFrame(()=>{drawRing();listR();const s=$("pkst");if(s)s.textContent=PK_STAND?"Stand "+PK_STAND:""});if(v==="vergleich")vergleich();if(v==="news")newsView();if(v==="recherche")recherche();if(v==="portfolio")pfRender();
 if(v==="prod"||v==="aktie")scrollTo({top:0})}
 addEventListener("hashchange",route);
 const ro=new ResizeObserver(()=>{if($("v-produkte").classList.contains("on"))drawRing()});ro.observe(document.body);
@@ -864,3 +864,26 @@ function mFold(){if(!matchMedia("(max-width:640px)").matches)return;mFold.open=m
   h3.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,.seg2,.rng"))return;t.classList.toggle("open");if(t.classList.contains("open"))mFold.open.add(key);else mFold.open.delete(key)})}}
 new MutationObserver(()=>{clearTimeout(mFold.t);mFold.t=setTimeout(mFold,60)}).observe(document.querySelector("main"),{childList:true,subtree:true});
 window.addEventListener("resize",()=>{clearTimeout(mFold.t);mFold.t=setTimeout(mFold,200)});
+
+/* News: Wirtschaftsnachrichten (news.json, alle 6 Stunden aktualisiert) */
+var NWS=null;
+async function newsView(){const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);const root=document.getElementById("nwg");if(!root)return;
+ if(!NWS){try{NWS=await (await fetch("news.json",{cache:"no-store"})).json()}catch(e){NWS={items:[],top:[]}}}
+ const I=(NWS.items||[]).filter(x=>/^https:\/\//.test(x.u||"")),CF=newsView.cat||"";
+ const ago=ts=>{if(!ts)return "";const m=(Date.now()/1e3-ts)/60;return m<60?`vor ${Math.max(1,Math.round(m))} Min.`:m<1440?`vor ${Math.round(m/60)} Std.`:new Date(ts*1e3).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})};
+ const CC={"Außenwirtschaft & Handel":"#0ea5e9","Geldpolitik & Zinsen":"#a78bfa","Börse & Finanzen":"#22c55e","Konjunktur & Arbeit":"#f59e0b","Energie & Rohstoffe":"#ef4444","Weltwirtschaft":"#06b6d4","Unternehmen":"#ec4899","Verbraucher":"#84cc16","Wirtschaft":"#94a3b8"};
+ const col=c=>CC[c]||"#94a3b8";
+ const row=x=>`<a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" style="--nc:${col(x.c)}"><span class="nwm"><em>${esc(x.c)}</em>${esc(x.s)} · ${ago(x.ts)}${x.n>1?` · <b>${x.n} Quellen</b>`:""}</span><strong>${esc(x.t)}</strong>${x.d?`<small>${esc(x.d)}</small>`:""}</a>`;
+ if(!I.length){root.innerHTML=`<div class="t s12 nwh"><h3><span>News</span></h3><div class="pempty"><b>Noch keine Nachrichten</b><span>Die Schlagzeilen werden bei der nächsten automatischen Aktualisierung (alle 6 Stunden) geladen.</span></div></div>`;return}
+ const top=(NWS.top||[]).map(i=>(NWS.items||[])[i]).filter(x=>x&&/^https:\/\//.test(x.u||""));
+ const cats=[...new Set(I.map(x=>x.c))].sort((x,y)=>I.filter(z=>z.c===y).length-I.filter(z=>z.c===x).length);
+ const L=I.filter(x=>!CF||x.c===CF).slice(0,newsView.lim||30);
+ const st=NWS.stand?new Date(NWS.stand).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+ root.innerHTML=`<div class="t s12 nwh"><div><h2>Wirtschaft aktuell</h2><span>Die wichtigsten Schlagzeilen aus ${NWS.quellen||""} Redaktionen · Stand ${esc(st)} · alle 6 Stunden neu</span></div></div>
+ ${top.length?`<div class="t s12 nwtop"><h3><span>Top-Themen</span><span class="tip">worüber gerade die meisten berichten</span></h3><div class="nwtl">${top.map((x,k)=>`<a class="nwt${k===0?" big":""}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" style="--nc:${col(x.c)}"><span class="nwm"><em>${esc(x.c)}</em>${esc(x.s)} · ${ago(x.ts)}</span><strong>${esc(x.t)}</strong>${k===0&&x.d?`<small>${esc(x.d)}</small>`:""}${x.n>1?`<span class="nwq">${x.n} Quellen</span>`:""}</a>`).join("")}</div></div>`:""}
+ <div class="t s12 nwall"><h3><span>Alle Meldungen</span><span class="tip">${I.filter(x=>!CF||x.c===CF).length} Schlagzeilen</span></h3>
+ <div class="flt nwf"><button class="chip" data-nc="" aria-pressed="${!CF}">Alle</button>${cats.map(c=>`<button class="chip" data-nc="${esc(c)}" aria-pressed="${CF===c}" style="--nc:${col(c)}"><i style="background:${col(c)}"></i>${esc(c)}</button>`).join("")}</div>
+ <div class="nwl">${L.map(row).join("")}</div>${I.filter(x=>!CF||x.c===CF).length>L.length?`<button class="btn nwmore" id="nwmore">Weitere anzeigen</button>`:""}
+ <p class="note">Schlagzeilen und Links der genannten Medien; Artikel öffnen sich auf deren Webseiten. Keine Anlageberatung.</p></div>`;
+ for(const b of root.querySelectorAll("[data-nc]"))b.onclick=()=>{newsView.cat=b.dataset.nc;newsView.lim=30;newsView()};
+ const mb=document.getElementById("nwmore");if(mb)mb.onclick=()=>{newsView.lim=(newsView.lim||30)+30;newsView()}}

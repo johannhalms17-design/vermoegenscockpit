@@ -1220,12 +1220,36 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
  #v-aktie .g>.k-div .pxa span{color:var(--mute)}
 }
 @media(max-width:640px){#v-portfolio .pfront{display:none!important}#v-portfolio .pstack{display:none!important}#v-portfolio .phero{padding-bottom:16px!important}}
+/* ===== News ===== */
+.nwh{background:linear-gradient(135deg,#0ea5e9,#6366f1 60%,#a855f7)!important;color:#fff;border:0!important}
+.nwh h2{margin:0;font-size:26px}.nwh span{font-size:12.5px;opacity:.85}
+.nwtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nwt{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--nc) 9%,var(--t1));border:1px solid color-mix(in srgb,var(--nc) 25%,transparent);transition:transform .15s,border-color .15s}
+.nwt:hover{transform:translateY(-2px);border-color:var(--nc)}
+.nwt.big{grid-column:1/-1;padding:18px 20px;font-family:Inter,sans-serif}.nwt strong,.nwt small{font-family:Inter,sans-serif}.nwt.big strong{font-size:19px}
+.nwt strong{font-size:15px;line-height:1.35}
+.nwt small,.nwi small{color:var(--mute);font-size:12.5px;line-height:1.45}
+.nwq{align-self:flex-start;font:700 10.5px Inter,sans-serif;padding:2px 8px;border-radius:999px;background:var(--nc);color:#fff}
+.nwm{font:500 11px Inter,sans-serif;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nwm em{font-style:normal;font-weight:700;color:var(--nc);text-transform:uppercase;letter-spacing:.05em;font-size:10px}
+.nwm b{color:var(--ink)}
+.nwf{margin:2px 0 10px!important}.nwf .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.nwl{display:flex;flex-direction:column}
+.nwi{display:flex;flex-direction:column;gap:3px;padding:11px 4px 11px 14px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);text-decoration:none;color:inherit;position:relative}
+.nwi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--nc)}
+.nwi:hover strong{text-decoration:underline}
+.nwi strong{font-size:14.5px;line-height:1.35;font-weight:600}
+.nwmore{margin-top:8px}
+@media(max-width:640px){.nwtl{grid-template-columns:1fr}.nwt:not(.big) small{display:none}.nwh h2{font-size:21px}.nwi small{display:none}.nwt.big strong{font-size:17px}
+ .bar nav#tabs{grid-template-columns:repeat(6,1fr)!important}.bar nav#tabs a{font-size:9.5px!important}
+ .bar nav#tabs a[href="#news"]::before{content:"📰"}
+ .bar nav#tabs a[href="#portfolio"]::after{font-size:9.5px!important}}
 </style>
 </head>
 <body>
 <header class="bar">
 <h1>Vermögenscockpit</h1>
-<nav id="tabs"><a href="#start">Marktlage</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio">Vermögensanalyse</a></nav>
+<nav id="tabs"><a href="#start">Marktlage</a><a href="#news">News</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio">Vermögensanalyse</a></nav>
 <button class="btn updbtn" id="updbtn" title="Neueste Daten laden (Kurse werden automatisch alle 6 Stunden aktualisiert)"><span aria-hidden="true">⟳</span><span class="ul">Aktualisieren</span></button><span class="syncst busy" id="syncst">☁ verbinde…</span><button class="thbtn" id="thbtn" type="button" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel umschalten">🌙</button><button class="kbtn" id="kbtn" aria-label="Schnellsuche öffnen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Fonds, Aktie, ISIN suchen</span><kbd>⌘K</kbd></button><span class="st" id="stand">Lade Daten …</span>
 <div id="updmsg" class="updmsg" role="status" hidden></div></header>
 <div class="ticker" aria-label="Kursleiste"><div class="tr" id="ticker"></div></div>
@@ -1260,6 +1284,7 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
 <div class="t s12" id="cmpchart"></div>
 <div class="t s12"><div class="scroll"><table><thead><tr><th>Wert</th><th>Typ</th><th class="n">Kurs</th><th class="n">1 Tag</th><th class="n">1 Jahr</th><th class="n">5 J. / p. a.</th><th class="n">Kosten / Div.</th><th class="n">Risiko / Vola</th></tr></thead><tbody id="cmptb"></tbody></table></div><p class="note">Normierter Chart: Startwert jedes Werts = 100, damit sich Verläufe unabhängig von Kurshöhe und Währung vergleichen lassen. Kurse ohne Dividenden und Kosten.</p></div>
 </div></section>
+<section class="view" id="v-news"><div class="g" id="nwg"><div class="t s12"><p class="tip">Lade Nachrichten …</p></div></div></section>
 <section class="view" id="v-portfolio"><div class="g" id="pfg"></div></section>
 
 
