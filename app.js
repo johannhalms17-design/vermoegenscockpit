@@ -747,7 +747,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-star]");if
 const c=e.target.closest("[data-cmp]");if(c){const k=c.dataset.cmp;if(!CMP.includes(k))CMP=[...CMP,k].slice(-4);store.set("kbl-cmp",CMP);location.hash="vergleich"}});
 /* Schnellsuche */
 let CK=[],CI=0;
-const cmdItems=()=>[...IDX.F.map(f=>({k:"p:"+f.i,h:"#p-"+f.i,n:f.n,s:f.i+" · "+(f.w||""),c:(CM[f.c]||CM.sonst).c,q:(f.n+" "+f.i+" "+(f.w||"")+" "+(f.s||"")).toLowerCase()})),...ZP.map(z=>({k:"p:"+z.i,h:"#p-"+z.i,n:z.n,s:z.i+" · "+z.w,c:CM[z.cls].c,q:(z.n+" "+z.i+" "+z.w).toLowerCase()})),...IDX.A.map(a=>({k:"a:"+a.n,h:"#a-"+a.id,n:a.n,s:(a.isin||a.sym)+" · "+a.g,c:STKC,q:(a.n+" "+a.sym+" "+(a.isin||"")+" "+(a.wkn||"")+" "+a.sec+" "+(a.ind||"")).toLowerCase()})),...[["#start","Übersicht"],["#recherche","Recherche"],["#vergleich","Vergleich"],["#portfolio","Vermögensanalyse"]].map(([h,n])=>({h,n,s:"Bereich",c:"var(--mute)",q:n.toLowerCase()}))];
+const cmdItems=()=>[...IDX.F.map(f=>({k:"p:"+f.i,h:"#p-"+f.i,n:f.n,s:f.i+" · "+(f.w||""),c:(CM[f.c]||CM.sonst).c,q:(f.n+" "+f.i+" "+(f.w||"")+" "+(f.s||"")).toLowerCase()})),...ZP.map(z=>({k:"p:"+z.i,h:"#p-"+z.i,n:z.n,s:z.i+" · "+z.w,c:CM[z.cls].c,q:(z.n+" "+z.i+" "+z.w).toLowerCase()})),...IDX.A.map(a=>({k:"a:"+a.n,h:"#a-"+a.id,n:a.n,s:(a.isin||a.sym)+" · "+a.g,c:STKC,q:(a.n+" "+a.sym+" "+(a.isin||"")+" "+(a.wkn||"")+" "+a.sec+" "+(a.ind||"")).toLowerCase()})),...[["#start","Marktlage"],["#recherche","Recherche"],["#vergleich","Vergleich"],["#portfolio","Vermögensanalyse"]].map(([h,n])=>({h,n,s:"Bereich",c:"var(--mute)",q:n.toLowerCase()}))];
 function cmdRender(){const q=$("cmdq").value.toLowerCase().trim();const all=cmdItems();CK=(q?all.filter(x=>q.split(/\s+/).every(w=>x.q.includes(w))):all.filter(x=>x.s==="Bereich").concat(RL.map(k=>all.find(x=>x.k===k)).filter(Boolean))).slice(0,40);CI=Math.min(CI,Math.max(0,CK.length-1));
 $("cmdl").innerHTML=CK.length?CK.map((x,i)=>`<li role="option" aria-selected="${i===CI}"><a href="${x.h}"><i style="background:${x.c}"></i><span>${esc(x.n)}</span><small>${esc(x.s)}</small></a></li>`).join(""):`<li class="tip" style="padding:14px">Keine Treffer.</li>`;
 const sel=$("cmdl").children[CI];if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"nearest"})}
@@ -842,7 +842,7 @@ if(h.startsWith("p-")){const p=pObj(h.slice(2));if(p){v="prod";prodPage(p)}}
 else if(h.startsWith("a-")){const a=ASL[h.slice(2)];if(a){v="aktie";aktiePage(a)}}
 else if(h==="aktien"){v="recherche";rTab="a";rS="rk";rD=1}
 else if(VIEWS.includes(h))v=h;
-if(route.prev==="vergleich"&&v!=="vergleich"&&CMP.length){CMP=[];store.set("kbl-cmp",CMP)}route.prev=v;
+if(route.prev==="vergleich"&&v!=="vergleich"&&CMP.length){CMP=[];store.set("kbl-cmp",CMP)}if(route.prev&&route.prev!==v)window.scrollTo(0,0);route.prev=v;
 for(const n of VIEWS)$("v-"+n).classList.toggle("on",n===v);document.body.dataset.v=v;
 const nav=v==="prod"?(h.startsWith("p-")&&FBY[h.slice(2)]&&!FBY[h.slice(2)].m?"recherche":"produkte"):v==="aktie"?"recherche":v;for(const a of $("tabs").children)a.setAttribute("aria-current",a.getAttribute("href")==="#"+nav?"page":"false");
 if(v==="start")requestAnimationFrame(()=>{heatmap();movers();lists();hhStat()});if(v==="produkte")requestAnimationFrame(()=>{drawRing();listR();const s=$("pkst");if(s)s.textContent=PK_STAND?"Stand "+PK_STAND:""});if(v==="vergleich")vergleich();if(v==="recherche")recherche();if(v==="portfolio")pfRender();
@@ -851,7 +851,7 @@ addEventListener("hashchange",route);
 const ro=new ResizeObserver(()=>{if($("v-produkte").classList.contains("on"))drawRing()});ro.observe(document.body);
 fetch("idx.json").then(r=>r.json()).then(d=>{IDX=d;STAND=d.stand;for(const f of d.F)FBY[f.i]=f;for(const a of d.A){ABY[a.n]=a;ASL[a.id]=a}
 if(PKB.fonds)for(const f of d.F)f.m=PKB.fonds.includes(f.i)?1:0;P=[...d.F.filter(f=>f.m).map(f=>fundObj(f.i)),...ZP.map(z=>({...z,id:z.i,kind:"zp"}))];P.sort((a,b)=>CL.findIndex(c=>c.id===a.cls)-CL.findIndex(c=>c.id===b.cls));
-ticker();$("heyebrow").textContent="Datenstand "+STAND+" · deka.de · Yahoo Finance";$("hstats").innerHTML=`<div><b>${d.F.length}</b><span>Fonds & ETFs</span></div><div><b>${ZP.length}</b><span>Zeichnungsprodukte</span></div><div><b>${d.A.length}</b><span>Aktien</span></div><div><b>${IDX.A.filter(a=>a.g==="DAX 40"&&a.d1>0).length}/40</b><span>DAX-Werte im Plus</span></div>`;$("stand").textContent=`${d.F.length} Fonds/ETFs · ${d.A.length} Aktien · Daten: deka.de, Yahoo Finance · Stand ${STAND}`;route()}).catch(()=>{$("stand").textContent="Daten konnten nicht geladen werden"});
+ticker();if($("heyebrow"))$("heyebrow").textContent="Datenstand "+STAND+" · deka.de · Yahoo Finance";if($("hstats"))$("hstats").innerHTML=`<div><b>${d.F.length}</b><span>Fonds & ETFs</span></div><div><b>${ZP.length}</b><span>Zeichnungsprodukte</span></div><div><b>${d.A.length}</b><span>Aktien</span></div><div><b>${IDX.A.filter(a=>a.g==="DAX 40"&&a.d1>0).length}/40</b><span>DAX-Werte im Plus</span></div>`;$("stand").textContent=`${d.F.length} Fonds/ETFs · ${d.A.length} Aktien · Daten: deka.de, Yahoo Finance · Stand ${STAND}`;route()}).catch(()=>{$("stand").textContent="Daten konnten nicht geladen werden"});
 }
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

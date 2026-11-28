@@ -1060,19 +1060,77 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
 .ghl input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--inp);color:var(--ink);font:500 14px var(--mono)}
 .ghbtns{display:flex;gap:8px;flex-wrap:wrap}
 .bar h1::before{background:url(icons/icon-192.png) center/cover no-repeat!important;box-shadow:0 4px 12px -4px rgba(79,70,229,.6)!important;border-radius:9px!important}
+/* ===== Handy-Layout (App) ===== */
+@media(max-width:640px){
+ /* Karten in display:contents-Hüllen nicht in Hilfsspalten quetschen */
+ .g [style*="display:contents"]>*{grid-column:1/-1!important}
+ main{padding:10px 10px calc(84px + env(safe-area-inset-bottom))!important}
+ .g{gap:12px!important}
+ /* Kopfzeile: eine kompakte Zeile */
+ .bar{position:sticky!important;top:0;z-index:50;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px;min-height:0!important;height:56px!important;padding:0 10px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--t1)!important;transform:none!important;filter:none!important}
+ .bar h1{font-size:17px!important;margin-right:auto!important;white-space:nowrap}
+ .bar h1::before{width:30px!important;height:30px!important}
+ .bar .updbtn,.bar .thbtn,.bar .kbtn,.bar .syncst{height:38px!important;width:38px!important;min-width:0!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;border-radius:12px!important;flex:none}
+ .bar .kbtn>*:not(svg){display:none!important}.bar .kbtn kbd{display:none!important}
+ .bar .syncst{font-size:0!important;position:relative}
+ .bar .syncst::before{content:"☁";font-size:18px}
+ .bar .syncst::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#94a3b8}
+ .bar .syncst.ok::after{background:#22c55e}.bar .syncst.busy::after{background:#0ea5e9}.bar .syncst.err::after{background:#f59e0b}.bar .syncst.off::after{background:#ef4444}
+ /* Navigation als Leiste unten wie in einer App */
+ .bar nav#tabs{position:fixed!important;left:0;right:0;bottom:0;height:calc(66px + env(safe-area-inset-bottom))!important;padding:6px 4px env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;background:color-mix(in srgb,var(--t1) 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:60;overflow:visible!important;margin:0!important;box-shadow:0 -10px 30px -18px rgba(0,0,0,.5)}
+ .bar nav#tabs a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 10.5px Inter,sans-serif!important;padding:4px 0!important;border:0!important;color:var(--mute)!important;height:auto!important;white-space:nowrap;letter-spacing:0}
+ .bar nav#tabs a::after{display:none!important}
+ .bar nav#tabs a::before{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.75}
+ .bar nav#tabs a[aria-current=page],.bar nav#tabs a.on{color:var(--ink)!important}
+ .bar nav#tabs a[aria-current=page]::before,.bar nav#tabs a.on::before{filter:none;opacity:1;transform:translateY(-1px)}
+ .bar nav#tabs a[href="#start"]::before{content:"📈"}
+ .bar nav#tabs a[href="#produkte"]::before{content:"🧺"}
+ .bar nav#tabs a[href="#recherche"]::before{content:"🔎"}
+ .bar nav#tabs a[href="#vergleich"]::before{content:"⚖️"}
+ .bar nav#tabs a[href="#portfolio"]{font-size:0!important}
+ .bar nav#tabs a[href="#portfolio"]::before{content:"💼"}
+ .bar nav#tabs a[href="#portfolio"]::after{content:"Vermögen"!important;display:block!important;position:static!important;font:600 10.5px Inter,sans-serif;background:none!important;height:auto!important;width:auto!important}
+ .ticker{position:static!important}
+ /* Karten kompakter */
+ .t{padding:14px!important;border-radius:20px!important}
+ #v-portfolio .t:not(.phero){padding:14px!important}
+ .t>h3{font-size:15px!important}
+ .phero{padding:18px 16px 0!important;border-radius:24px!important}
+ .pfval b{font-size:34px!important}
+ .pmk{padding:10px 12px!important}.pmk b{font-size:19px!important}
+ .ptile{min-height:118px!important;padding:13px!important;border-radius:18px!important}
+ .ptx b{font-size:18px!important}.ptx small{font-size:11px!important}.ptc{font-size:0!important}.ptc::after{content:"▾";font-size:12px}.ptile.on .ptc::after{content:"▴"}
+ .head,.hero{padding:18px 16px!important}
+ .head h2,.hero h2{font-size:24px!important}
+ /* Orderbuch als Kartenliste */
+ .potbl{border:0!important;background:none!important;overflow:visible!important}
+ .potbl table,.potbl tbody{display:block}.potbl thead{display:none}
+ .potbl tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"dt kd x" "nm nm nm" "am px st";gap:6px 10px;align-items:center;padding:11px 12px;margin-bottom:8px;border-radius:14px;background:var(--t1);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+ .potbl td{display:block;border:0!important;padding:0!important;white-space:normal}
+ .potbl td:nth-child(1){grid-area:dt}.potbl td:nth-child(2){grid-area:nm;max-width:none}.potbl td:nth-child(3){grid-area:kd;justify-self:start}.potbl td:nth-child(4){grid-area:am}.potbl td:nth-child(5){grid-area:px;text-align:center!important}.potbl td:nth-child(6){grid-area:st;text-align:right!important}.potbl td:nth-child(7){grid-area:x}
+ .potbl td:nth-child(5)::before{content:"Kurs ";color:var(--mute);font:500 10.5px Inter,sans-serif}
+ .potbl td:nth-child(6)::before{content:"Stück ";color:var(--mute);font:500 10.5px Inter,sans-serif}
+ #v-portfolio .potbl input[type=date]{width:140px}
+ #v-portfolio .potbl .pamt{width:120px}
+ .poadd{grid-template-columns:1fr 1fr!important}
+ /* Tabellen allgemein: waagrecht scrollbar statt gequetscht */
+ .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .pftab{min-width:0!important;width:calc(100vw - 40px)!important;left:-10px!important}
+}
+@media(max-width:640px){.pdon{grid-template-columns:120px minmax(0,1fr)!important;gap:14px!important;align-items:center}.pdon svg{width:120px!important;height:120px!important;max-width:120px}.pdon ul{font-size:13px}}
 </style>
 </head>
 <body>
 <header class="bar">
 <h1>Vermögenscockpit</h1>
-<nav id="tabs"><a href="#start">Übersicht</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio">Vermögensanalyse</a></nav>
+<nav id="tabs"><a href="#start">Marktlage</a><a href="#produkte">Produktkorb</a><a href="#recherche">Recherche</a><a href="#vergleich">Vergleich</a><a href="#portfolio">Vermögensanalyse</a></nav>
 <button class="btn updbtn" id="updbtn" title="Neueste Daten laden (Kurse werden automatisch alle 6 Stunden aktualisiert)"><span aria-hidden="true">⟳</span><span class="ul">Aktualisieren</span></button><span class="syncst busy" id="syncst">☁ verbinde…</span><button class="thbtn" id="thbtn" type="button" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel umschalten">🌙</button><button class="kbtn" id="kbtn" aria-label="Schnellsuche öffnen"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Fonds, Aktie, ISIN suchen</span><kbd>⌘K</kbd></button><span class="st" id="stand">Lade Daten …</span>
 <div id="updmsg" class="updmsg" role="status" hidden></div></header>
 <div class="ticker" aria-label="Kursleiste"><div class="tr" id="ticker"></div></div>
 <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Schnellsuche"><div class="box"><input type="search" id="cmdq" placeholder="Fonds, ETF, Aktie, ISIN, WKN oder Kürzel …" aria-label="Suchbegriff"><ul id="cmdl" role="listbox"></ul><div class="ft"><span>↑↓ wählen</span><span>↵ öffnen</span><span>esc schließen</span></div></div></div>
 <main>
 <section class="view" id="v-start"><div class="g">
-<div class="t s12 hero"><div><div class="eyebrow"><i></i><span id="heyebrow">Datenstand</span></div><h2>Vermögenscockpit</h2><p>Deka-Fonds, ETFs, Zeichnungsprodukte und die wichtigsten Aktien: verstehen, vergleichen, Kundendepots analysieren.</p></div><div class="hstats" id="hstats"></div></div>
+
 <div class="t s8"><h3><span><span id="hmtit">DAX 40</span> Heatmap <span class="stamp" id="hmst"></span></span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hmlg">−3 %<i></i>+3 %</span><span class="seg2" id="hmmode" style="padding:2px"><button data-m="d1" aria-pressed="true" style="padding:3px 10px;min-height:26px">1 Tag</button><button data-m="y1" aria-pressed="false" style="padding:3px 10px;min-height:26px">1 Jahr</button></span></span></h3><div class="seg2 hmix" id="hmix" role="tablist"><button data-x="dax" aria-pressed="true">DAX 40</button><button data-x="dj" aria-pressed="false">Dow Jones 30</button><button data-x="sp" aria-pressed="false">S&amp;P 500</button><button data-x="w" aria-pressed="false">MSCI World</button></div><div class="tm" id="hm"></div><p class="note" id="hmnote"></p></div>
 <div class="t s4"><h3><span>Tagesgewinner und -verlierer</span><span class="tip">81 Aktien</span></h3><div id="movers"></div></div>
 <div class="t s6"><h3><span>★ Merkliste</span><span class="tip">auf jeder Detailseite mit ★ hinzufügen</span></h3><div id="watch"></div></div>
