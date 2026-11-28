@@ -1118,6 +1118,73 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
  .pftab{min-width:0!important;width:calc(100vw - 40px)!important;left:-10px!important}
 }
 @media(max-width:640px){.pdon{grid-template-columns:120px minmax(0,1fr)!important;gap:14px!important;align-items:center}.pdon svg{width:120px!important;height:120px!important;max-width:120px}.pdon ul{font-size:13px}}
+/* ===== Handy: weniger scrollen ===== */
+@media(max-width:640px){
+ /* Kennzahlen-Kacheln (Produkt/Aktie) zweispaltig */
+ .g{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .g>*{grid-column:1/-1!important}
+ .g>.kpi{grid-column:auto!important;padding:11px 12px!important;min-height:0!important}
+ .kpi h3{font-size:11px!important;margin-bottom:6px!important;flex-wrap:wrap;gap:4px}
+ .kpi h3 .stamp{display:none}
+ .kpi .bv,.kpi .big,.kpi b.v{font-size:22px!important}
+ .kpi .spark,.kpi svg.spk{max-height:28px}
+ .kpi .note,.kpi .tip{font-size:10.5px!important}
+ /* Diagramme flacher */
+ .chart{height:190px!important}
+ #v-prod .t[data-chart] .chart,#v-aktie .t[data-chart] .chart{min-height:190px!important}
+ .rng button{padding:3px 6px!important;font-size:11px!important}
+ /* Überschriften-Stempel kleiner, Notizen kürzer */
+ .t>h3 .stamp{font-size:9.5px!important;padding:1px 5px!important}
+ .note{font-size:11px!important;line-height:1.4!important}
+ /* Listen und Tabellen kompakter */
+ .t table td,.t table th{padding-top:5px!important;padding-bottom:5px!important}
+ #movers .mv,#movers a{padding-top:6px!important;padding-bottom:6px!important}
+ .ppl,.toplist li{font-size:13px}
+ #rbody td{padding:7px 6px!important}
+ #rbody .ids{display:none}
+ .rmore td{text-align:center;padding:12px!important}
+ /* Heatmap etwas niedriger */
+ .tm,.hm{max-height:none}
+ /* Vermögensanalyse */
+ .ptiles{gap:10px!important}
+ .ek .ekc{--h:130px!important}
+ .ekk{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ekk>div{padding:10px 12px!important}.ekk b{font-size:17px!important}.ekk .ekbig b{font-size:24px!important}
+ .ekr{padding:8px 12px!important}
+ .potr{padding:10px!important;gap:8px!important}
+ .potr label>span{font-size:9.5px!important}
+ .potr .pamt,.potr select[data-pdue]{height:34px!important}
+ .pcard{padding:10px 10px 10px 16px!important}
+ .pcard .pval{gap:4px 10px!important}
+ /* Vergleich: Überschneidungs-Karten kompakter */
+ #cmpov .t{padding:12px!important}
+ #cmpov .t b,#cmpov .ovbig{font-size:28px!important}
+ /* Orderbuch-Karten flacher */
+ .potbl tr{padding:8px 10px!important;gap:4px 8px!important;margin-bottom:6px!important}
+ #v-portfolio .potbl input[type=date]{height:28px!important;font-size:11.5px!important;width:128px!important}
+ #v-portfolio .potbl .pamt{height:28px!important;width:104px!important}
+ .potbl td:nth-child(2){font-size:12px!important}
+}
+@media(max-width:640px){
+ .fold:not(.open)>*:not(h3){display:none!important}
+ .fold.foldin:not(.open) h3~*{display:none!important}
+ .fold>h3,.fold h3{cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .fold:not(.open)>h3{margin-bottom:0!important}
+ .fold>h3::after{content:"▾";margin-left:6px;font-size:13px;color:var(--mute);transition:transform .2s;order:99}
+ .fold.open>h3::after{transform:rotate(180deg)}
+ .fold:not(.open){padding-top:12px!important;padding-bottom:12px!important}
+}
+@media(max-width:640px){
+ #rhead th:first-child,#rbody td:first-child{display:none}
+ #rbody td:nth-child(2) .tip{display:none}
+ #rbody td:nth-child(2) a{display:block;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #rbody td:nth-child(3){font-size:0!important;width:14px}#rbody td:nth-child(3) span{font-size:13px}
+ #rhead th:nth-child(3){font-size:0!important}
+ #rbody td{white-space:nowrap}
+ .kpi .bv,.kpi .val,.kpi b{flex-wrap:wrap}
+ .g>.kpi *{max-width:100%}
+ .g>.kpi [class*="lvl"],.g>.kpi .lab{font-size:10px!important}
+}
+@media(max-width:640px){#rbody td:nth-child(2) br{display:none}#rbody td{padding-top:9px!important;padding-bottom:9px!important;vertical-align:middle}}
 </style>
 </head>
 <body>
