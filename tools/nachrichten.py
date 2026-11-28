@@ -140,6 +140,8 @@ def main():
     # Top-Themen: beste Meldung je Thema, Themen nicht doppelt
     top, used = [], []
     for i in sorted(range(len(uniq)), key=lambda k: -uniq[k]['sc']):
+        if re.search(r'ticker|liveblog|newsblog|live\b|im überblick|am morgen|am abend|newsletter', uniq[i]['t'], re.I):
+            continue
         if any(len(W[i] & W[j]) >= 2 for j in used):
             continue
         used.append(i); top.append(i)
