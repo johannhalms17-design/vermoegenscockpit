@@ -1186,6 +1186,25 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
 }
 @media(max-width:640px){#rbody td:nth-child(2) br{display:none}#rbody td{padding-top:9px!important;padding-bottom:9px!important;vertical-align:middle}}
 @media(max-width:640px){.phero .pmksc{display:none!important}}
+/* ===== Handy: Kennzahlen-Kacheln klein und übersichtlich ===== */
+@media(max-width:640px){
+ .g>.kpi{padding:10px 11px!important;display:flex!important;flex-direction:column;gap:5px}
+ .kpi .lab{font:600 10px Inter,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0!important}
+ .kpi .stamp,.kpi .kgn,.kpi .rkl,.kpi .ks,.kpi .pxr span,.kpi .rkv>b~small{display:none!important}
+ .kpi .pxv,.kpi .rkv{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0!important}
+ .kpi .pxv>b,.kpi .rkv>b,.kpi .kost2 b{font:700 21px var(--mono)!important;letter-spacing:-.02em;line-height:1.1}
+ .kpi b small{font-size:11px!important;font-weight:600}
+ .kpi .rkv>span,.kpi .pxv>span{font:600 10.5px Inter,sans-serif!important;text-transform:uppercase;letter-spacing:.04em}
+ .kpi .pxc{padding:1px 6px!important;font-size:10.5px!important}
+ .kpi .pxr{height:26px!important;margin:0!important}.kpi .pxr svg{height:26px!important;width:100%}
+ .kpi .pxa{display:flex;justify-content:space-between;font-size:11px!important;margin:0!important;padding:2px 0!important}
+ .kpi .pxa b{font-size:11.5px!important}
+ .kpi .vsc{height:6px!important;margin:4px 0 0!important}.kpi .vsc i{width:10px!important;height:10px!important;top:-2px!important}
+ .kpi .rks{gap:3px!important;margin:2px 0 0!important}.kpi .rks i{height:16px!important;font-size:9px!important;line-height:16px!important;border-radius:4px!important}
+ .kpi .kost2{gap:8px!important}.kpi .kost2 .kl{font-size:9.5px!important;line-height:1.2}.kpi .kost2 .kg{margin-top:4px!important}
+ .kpi .dtri{transform:scale(.8);transform-origin:left center}
+ .kpi .tip{font-size:10px!important}
+}
 </style>
 </head>
 <body>
