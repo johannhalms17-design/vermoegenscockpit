@@ -21,6 +21,10 @@ https://johannhalms17-design.github.io/vermoegenscockpit/
 - Datenmodell einer Position: `[ref, investiert, sparrate, tag, letzteAusführung, anzahl, -, -, -, erstkauf,
   stück, -, -, orders]`; Orders `[datum, betrag, kurs, art]` mit Art `k` Kauf, `s` Sparplan, `v` Verkauf,
   `r` Wiederanlage (wird automatisch ab `PF.reinvFrom` erzeugt). Stück und Investiert werden aus den Orders berechnet.
+- Budget je Portfolio in `pf.bud` = `{lim:{kat:€}, cats:[[id,name,icon,farbe]], rules:[[händler,kat]], tx:[{k,d,a,p,z,c?}]}`
+  (Umsätze aus CSV-Import, Kategorie ohne `c` wird über Regeln/Händlerliste `BUD_RX` bestimmt). Verträge in `pf.vt`;
+  die PDFs liegen nur lokal in IndexedDB `vc-vertraege`, nie im Gist.
+- Optionales Sync-Passwort (`vc-gh-pass`): Gist-Inhalt dann AES-GCM-verschlüsselt (`{v:2,ts,enc}`).
 - Änderungen am Datenmodell müssen alte gespeicherte Stände weiter lesen können (Migration statt Bruch),
   und der Import unter „Auf anderes Gerät übertragen“ muss neue Felder übernehmen.
 
