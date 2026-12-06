@@ -1136,7 +1136,7 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
 .nwi strong{font-size:14.5px;line-height:1.35;font-weight:600}
 .nwmore{margin-top:8px}
 @media(max-width:640px){.nwtl{grid-template-columns:1fr}.nwt:not(.big) small{display:none}.nwh h2{font-size:21px}.nwi small{display:none}.nwt.big strong{font-size:17px}
- .bar nav#tabs{grid-template-columns:repeat(6,1fr)!important}.bar nav#tabs a{font-size:9.5px!important}
+ .bar nav#tabs{grid-template-columns:repeat(5,1fr)!important}.bar nav#tabs a{font-size:9.5px!important}
  .bar nav#tabs a[href="#news"]::before{content:"📰"}
  .bar nav#tabs a[href="#portfolio"]::after{font-size:9.5px!important}}
 
@@ -1274,6 +1274,8 @@ body{background:radial-gradient(1100px 520px at 0% 0%,rgba(99,102,241,.07),trans
  .bar nav#tabs a[href="#portfolio"]::after{content:none!important;display:none!important}
  .bar nav#tabs a[href="#portfolio"][aria-current=page]{font-weight:600!important}}
 
+@media(max-width:640px){.bar nav#tabs{grid-template-columns:repeat(5,1fr)!important}.bar .updbtn,.bar .thbtn,.bar .kbtn{align-self:center!important;margin-top:0!important;height:36px!important;min-height:36px!important;max-height:36px!important;width:36px!important}}
+@media(max-width:640px){.bar .thbtn{line-height:0!important;place-content:center!important;color:var(--ink)}.bar .thbtn::before{grid-area:1/1}}
 </style>
 </head>
 <body>
