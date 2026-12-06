@@ -32,7 +32,10 @@ https://johannhalms17-design.github.io/vermoegenscockpit/
 3. Committen und nach `main` pushen; GitHub Pages veröffentlicht automatisch.
 
 ## Gestaltung
-- Dunkelmodus standardmäßig, heller Modus umschaltbar (`data-theme`). Farbige, freundliche Kacheln; nicht düster.
+- Dunkelmodus standardmäßig im HUD-Look (Sci-Fi-Assistent): Nachtblau, Cyan-Linien (`--hc1`), Amber-Akzent (`--hc2`),
+  Eckmarken an Kacheln, Schriften Orbitron (Überschriften), Rajdhani (Oberfläche), JetBrains Mono (Zahlen).
+  CSS-Block „HUD-Look“ am Ende von `index.html`, alles unter `:root[data-theme=dark]`. Keine Marvel-Logos/-Namen/-Figuren.
+- Heller Modus umschaltbar (`data-theme`), klassisch hell und freundlich.
 - Handy: kompakte Kopfzeile mit Symbolknöpfen, Navigation als feste Leiste unten, Karten einspaltig.
 - Ampelfarben: Rot zu wenig/negativ, Gelb ausgeglichen/Achtung, Grün gut/positiv.
 - Keine Logos von Banken/Sparkassen verwenden; Institutsnamen nur als Quellenangabe bzw. Produktname (z. B. Konditionen).
