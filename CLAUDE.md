@@ -1,7 +1,7 @@
 # Vermögenscockpit – Hinweise für Änderungen
 
 Installierbare Web-App (PWA) für die Arbeit in der Anlageberatung: Marktlage (Heatmaps, Gewinner/Verlierer),
-Produktkorb (Deka-Fonds, ETFs, Zeichnungsprodukte), News, Recherche und Vergleich.
+Produktkorb (Deka-Fonds, ETFs, Zeichnungsprodukte), News, Recherche, Vergleich und Konditionen.
 Sprache der Oberfläche und aller Texte: Deutsch. Ausgeliefert über GitHub Pages (Branch `main`, Ordner `/`):
 https://johannhalms17-design.github.io/vermoegenscockpit/
 
@@ -13,6 +13,11 @@ https://johannhalms17-design.github.io/vermoegenscockpit/
 - `tools/alles.py` lädt alle Marktdaten neu (Deka, Yahoo; nur Python-Standardbibliothek + `curl`).
   Die GitHub Action `.github/workflows/aktualisieren.yml` führt das alle 6 Stunden aus und committet die Daten.
   Datendateien nicht von Hand bearbeiten.
+
+## Konditionen (Reiter `#konditionen`)
+- Depotpreise der Stadtsparkasse München (Klassik, S-Neo, Starter, Kinderdepot) und des DekaBank Depots,
+  fest in `app.js` (`KQ` Quellen mit Fassung/Stand, `KDEP`, `KMORE`, `KTIPS`, `kondView`). Werte nur aus den
+  offiziellen Preisverzeichnissen übernehmen und bei neuer Fassung `KQ` mit aktualisieren.
 
 ## Keine persönlichen Daten
 - Die App ist ein Arbeits- und Lernwerkzeug (Markt, Produkte, Recherche, Vergleich). Die frühere Vermögensanalyse
@@ -30,4 +35,4 @@ https://johannhalms17-design.github.io/vermoegenscockpit/
 - Dunkelmodus standardmäßig, heller Modus umschaltbar (`data-theme`). Farbige, freundliche Kacheln; nicht düster.
 - Handy: kompakte Kopfzeile mit Symbolknöpfen, Navigation als feste Leiste unten, Karten einspaltig.
 - Ampelfarben: Rot zu wenig/negativ, Gelb ausgeglichen/Achtung, Grün gut/positiv.
-- Keine Logos oder Markennamen von Banken/Sparkassen verwenden.
+- Keine Logos von Banken/Sparkassen verwenden; Institutsnamen nur als Quellenangabe bzw. Produktname (z. B. Konditionen).
